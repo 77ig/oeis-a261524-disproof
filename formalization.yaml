@@ -1,18 +1,18 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: "v0.4"
+
 project:
   name: "Disproof of Jianing Song's 2023 Zsigmondy-Number Conjecture on OEIS A261524"
   description: >-
-    Self-contained pure-Init Lean 4.35.0 kernel proof refuting Jianing Song's October 13, 2023
-    conjecture on OEIS A261524 via the explicit finite counterexample d = 2, where the
-    Zsigmondy number Zs(2, 2, 1) = 3 and X^2 + X + 1 divides both X^3 - 1 and (X + 1)^3 - 1
-    over GF(2) despite d = 2 being even.
+    Self-contained pure-Init Lean 4.35.0 kernel proof refuting Jianing Song's October 13, 2023 conjecture on OEIS A261524 via the explicit finite counterexample d = 2, where the Zsigmondy number Zs(2, 2, 1) = 3 and X^2 + X + 1 divides both X^3 - 1 and (X + 1)^3 - 1 over GF(2) despite d = 2 being even.
   authors:
     - name: "77ig"
       github: "77ig"
+  license: "MIT"
   responsible_maintainers:
     - name: "77ig"
       github: "77ig"
-  license: "MIT"
+
 classification:
   arxiv:
     - "math.NT"
@@ -20,12 +20,26 @@ classification:
   msc2020:
     - "11T06"
     - "11A41"
+
 sources:
+  - title: "Counterexample d = 2 refuting Song's 2023 Zsigmondy-number conjecture on OEIS A261524"
+    type: "original-proof"
+    relationship: "other"
   - title: "OEIS A261524: Song's Zsigmondy-number polynomial gcd conjecture (Oct 13, 2023)"
     authors:
       - name: "Jianing Song"
     id: "https://oeis.org/A261524"
     type: "web post"
-alignment:
-  - informal: "Counterexample d = 2 (Zs(2, 2, 1) = 3, common divisor X^2 + X + 1 over GF(2)) refuting Song's OEIS A261524 conjecture"
-    formal: "SongA261524.song_a261524_disproof"
+    relationship: "background"
+
+status:
+  scope: >-
+    Complete formal disproof via d = 2 with soundness certification of zsig and polynomial arithmetic over Z/pZ using only Init.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound"]
+  review:
+    status: "self-assessed"
+    reviewers:
+      - "77ig"
+    notes: "Compiled cleanly under Lean 4.35.0 (Init only) and verified with leanchecker."
